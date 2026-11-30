@@ -1,62 +1,206 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-   <meta charset="UTF-8">
-   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   <title>NETRA</title>
-   <link rel="stylesheet" href="style.css">
-   <script src="script.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NETRA - Robot Mission Control</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
- 
+
 <body>
-   <header class="topbar">
-       <div class="brand">
-           <div class="brand-logo">N</div>
-           <div>
-               <h1>NETRA</h1>
-               <p>ROBOT MISSION CONTROL</p>
-           </div>                        
-       </div>
- 
-       <nav>
-           <a href="#dashboard">Dashboard</a>
-           <a href="#fleet">Fleet</a>
-           <a href="#telemetry">Telemetry</a>
-           <a href="#alerts">Alerts</a>
-       </nav>
- 
-       <div class="header-right">
-           <span class="online-dot"></span>
-           <span>SYSTEM ONLINE</span>
-           <strong id="clock">--:--:--</strong>
-           <button id="dispatch-open">+ Dispatch Mission</button>
-       </div>
-   </header>
-   <!--Main Dashboard-->
-   <main class="page">
-       <section class="rstatus-grid">
-           <article class="rstatus-card">
-               <span>ROVER ONLINE</span>
-               <h2 id="online-count">6 / 6</h2>
-               <p>Active rover units</p>
-           </article>
-           <article class="rstatus-card">
-               <span>AVERAGE BATTERY</span>
-               <h2 id="average-battery">80%</h2>
-               <p>Fleet battery level</p>
-           </article>
-           <article class="rstatus-card">
-               <span>OPEN ALERTS</span>
-               <h2 id="alert-count">0</h2>
-               <p>Requires attention</p>
-           </article>
-           <article class="rstatus-card">
-               <span>DISTANCE TODAY</span>
-               <h2 id="distance">14.3 km</h2>
-               <p>Total simulated distance</p>
-           </article>
-       </section>
-   </main>
+
+<header class="topbar">
+    <div class="brand">
+        <div class="brand-logo">N</div>
+        <div>
+            <h1>NETRA</h1>
+            <p>ROBOT MISSION CONTROL</p>
+        </div>
+    </div>
+
+    <nav>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#fleet">Fleet</a>
+        <a href="#telemetry">Telemetry</a>
+        <a href="#alerts">Alerts</a>
+    </nav>
+
+    <div class="header-right">
+        <span class="online-dot"></span>
+        <span>SYSTEM ONLINE</span>
+        <strong id="clock">--:--:--</strong>
+        <button id="dispatch-open">+ Dispatch Mission</button>
+    </div>
+</header>
+
+<main class="page" id="dashboard">
+
+    <!-- Dashboard Status Cards -->
+    <section class="rstatus-grid">
+
+        <article class="rstatus-card">
+            <span>ROVER ONLINE</span>
+            <h2 id="online-count">6 / 6</h2>
+            <p>Active rover units</p>
+        </article>
+
+        <article class="rstatus-card">
+            <span>AVERAGE BATTERY</span>
+            <h2 id="average-battery">80%</h2>
+            <p>Fleet battery level</p>
+        </article>
+
+        <article class="rstatus-card">
+            <span>OPEN ALERTS</span>
+            <h2 id="alert-count">0</h2>
+            <p>Requires attention</p>
+        </article>
+
+        <article class="rstatus-card">
+            <span>DISTANCE TODAY</span>
+            <h2 id="distance">14.3 km</h2>
+            <p>Total simulated distance</p>
+        </article>
+
+    </section>
+
+    <!-- Fleet Overview -->
+    <section id="fleet">
+
+        <div class="section-heading">
+            <div>
+                <h2>Fleet Overview</h2>
+                <p>Monitor and manage all active rover units</p>
+            </div>
+
+            <span class="live-tag">● LIVE MONITORING</span>
+        </div>
+
+        <!-- Fleet Management Table -->
+        <div class="panel">
+
+            <div class="panel-title">
+                <div>
+                    <h2>Fleet Management</h2>
+                    <p>Real-time rover status and mission information</p>
+                </div>
+
+                <input
+                    type="text"
+                    id="rover-search"
+                    placeholder="Search rover..."
+                    oninput="searchRovers()"
+                >
+            </div>
+
+            <div class="table-container">
+
+                <table id="rover-table">
+
+                    <thead>
+                        <tr>
+                            <th>ROVER ID</th>
+                            <th>STATUS</th>
+                            <th>BATTERY</th>
+                            <th>LOCATION</th>
+                            <th>CURRENT MISSION</th>
+                            <th>DISTANCE</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="rover-list">
+
+                        <tr>
+                            <td>NETRA-01</td>
+                            <td>Online</td>
+                            <td>95%</td>
+                            <td>Zone A</td>
+                            <td>Area Surveillance</td>
+                            <td>3.2 km</td>
+                        </tr>
+
+                        <tr>
+                            <td>NETRA-02</td>
+                            <td>Online</td>
+                            <td>88%</td>
+                            <td>Zone B</td>
+                            <td>Mapping</td>
+                            <td>2.8 km</td>
+                        </tr>
+
+                        <tr>
+                            <td>NETRA-03</td>
+                            <td>Online</td>
+                            <td>82%</td>
+                            <td>Zone C</td>
+                            <td>Patrolling</td>
+                            <td>2.5 km</td>
+                        </tr>
+
+                        <tr>
+                            <td>NETRA-04</td>
+                            <td>Online</td>
+                            <td>76%</td>
+                            <td>Zone D</td>
+                            <td>Object Detection</td>
+                            <td>2.1 km</td>
+                        </tr>
+
+                        <tr>
+                            <td>NETRA-05</td>
+                            <td>Online</td>
+                            <td>70%</td>
+                            <td>Zone E</td>
+                            <td>Navigation</td>
+                            <td>1.9 km</td>
+                        </tr>
+
+                        <tr>
+                            <td>NETRA-06</td>
+                            <td>Online</td>
+                            <td>69%</td>
+                            <td>Zone F</td>
+                            <td>Environmental Scan</td>
+                            <td>1.8 km</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Additional dashboard sections -->
+    <section id="telemetry" class="panel">
+        <h2>Telemetry</h2>
+        <p>Monitor rover battery, location and mission information.</p>
+    </section>
+
+    <section id="alerts" class="panel">
+        <h2>Alerts</h2>
+        <p>No active alerts. All rover units are operating normally.</p>
+    </section>
+
+</main>
+
+<script>
+function searchRovers() {
+    const input = document.getElementById("rover-search");
+    const filter = input.value.toLowerCase();
+    const rows = document.querySelectorAll("#rover-list tr");
+
+    rows.forEach(row => {
+        row.style.display = row.textContent.toLowerCase().includes(filter)
+            ? ""
+            : "none";
+    });
+}
+</script>
+
 </body>
 </html>
- 
