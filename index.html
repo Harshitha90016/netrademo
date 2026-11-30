@@ -17,7 +17,6 @@
 
         <div class="brand">
             <div class="brand-logo">N</div>
-
             <div>
                 <h1>NETRA</h1>
                 <p>ROBOT MISSION CONTROL</p>
@@ -60,7 +59,7 @@
             </article>
 
             <article class="rstatus-card">
-                <span>OPEN ALERTS</span>
+                <span>OPEN ALERTS Static</span>
                 <h2 id="alert-count">0</h2>
                 <p>Requires attention</p>
             </article>
@@ -202,7 +201,7 @@
     </main>
 
 
-    <!-- SEARCH AND ROW SELECTION -->
+    <!-- SEARCH FUNCTIONALITY -->
     <script>
 
         const searchInput = document.getElementById("rover-search");
@@ -215,17 +214,17 @@
 
             rows.forEach(function (row) {
 
-                const rowText = row.textContent.toLowerCase();
-
                 row.style.display =
-                    rowText.includes(searchValue) ? "" : "none";
+                    row.textContent.toLowerCase().includes(searchValue)
+                    ? ""
+                    : "none";
 
             });
 
         });
 
 
-        // Select rover row when clicked
+        // Select rover row
         const roverRows = document.querySelectorAll("#rover-list tr");
 
         roverRows.forEach(function (row) {
